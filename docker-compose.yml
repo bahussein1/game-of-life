@@ -1,0 +1,14 @@
+services:
+  backend:
+    build: ./backend
+    container_name: game-of-life-backend
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build: ./frontend
+    container_name: game-of-life-frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend

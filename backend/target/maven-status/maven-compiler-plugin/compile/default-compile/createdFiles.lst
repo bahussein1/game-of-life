@@ -1,0 +1,7 @@
+com/gameoflife/model/TickResponse.class
+com/gameoflife/controller/GameController.class
+com/gameoflife/service/GameService.class
+com/gameoflife/model/TickRequest.class
+com/gameoflife/GameOfLifeApplication.class
+com/gameoflife/config/CorsConfig.class
+com/gameoflife/controller/CorsConfig.class

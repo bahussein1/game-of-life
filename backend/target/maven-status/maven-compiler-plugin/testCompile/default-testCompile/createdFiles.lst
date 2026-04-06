@@ -1,0 +1,8 @@
+com/gameoflife/service/GameServiceTest$Rule3Overpopulation.class
+com/gameoflife/service/GameServiceTest.class
+com/gameoflife/service/GameServiceTest$GenerationCounter.class
+com/gameoflife/service/GameServiceTest$ToroidalWrapAround.class
+com/gameoflife/service/GameServiceTest$Rule1Underpopulation.class
+com/gameoflife/service/GameServiceTest$GliderPattern.class
+com/gameoflife/service/GameServiceTest$Rule4Reproduction.class
+com/gameoflife/service/GameServiceTest$Rule2Survival.class

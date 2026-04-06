@@ -1,0 +1,166 @@
+<!-- =========================================================================
+     Root layout: full-height flex column split into header + body.
+     ========================================================================= -->
+<div class="app-container">
+
+  <!-- ── Header ──────────────────────────────────────────────────────────── -->
+  <header class="app-header">
+    <h1>Conway's Game of Life</h1>
+
+    <!-- Live stats update on every tick via Angular binding -->
+    <div class="stats">
+      <span class="stat-badge">Generation: {{ generation }}</span>
+      <span class="stat-badge">Alive: {{ aliveCellCount }}</span>
+    </div>
+  </header>
+
+  <!-- ── Main body: sidebar + grid ────────────────────────────────────────── -->
+  <div class="main-layout">
+
+    <!-- ── Controls sidebar ─────────────────────────────────────────────── -->
+    <aside class="controls-panel">
+
+      <!-- Grid Size -------------------------------------------------------- -->
+      <section class="panel-section">
+        <h3>Grid Size</h3>
+
+        <div class="input-row">
+          <!-- pendingGridConfig holds the user-typed values; changes are only
+               applied to the live grid when "Apply Size" is clicked.        -->
+          <label>
+            W
+            <input
+              type="number"
+              [(ngModel)]="pendingGridConfig.width"
+              min="10"
+              max="100"
+              class="size-input"
+            >
+          </label>
+          <label>
+            H
+            <input
+              type="number"
+              [(ngModel)]="pendingGridConfig.height"
+              min="10"
+              max="100"
+              class="size-input"
+            >
+          </label>
+        </div>
+
+        <button class="btn btn-secondary full-width" (click)="applyGridSize()">
+          Apply Size
+        </button>
+      </section>
+
+      <!-- Simulation Controls --------------------------------------------- -->
+      <section class="panel-section">
+        <h3>Simulation</h3>
+
+        <!-- Disabled during auto-play and while a request is in-flight -->
+        <button
+          class="btn btn-primary full-width"
+          (click)="tick()"
+          [disabled]="isPlaying || isLoading"
+        >
+          @if (isLoading) { Processing… } @else { Step (Tick) }
+        </button>
+
+        <!-- Switches between green "Auto Play" and red "Stop" depending on state -->
+        <button
+          class="btn full-width"
+          [class.btn-danger]="isPlaying"
+          [class.btn-success]="!isPlaying"
+          (click)="toggleAutoPlay()"
+        >
+          {{ isPlaying ? 'Stop' : 'Auto Play' }}
+        </button>
+
+        <!-- Speed slider: lower value = faster ticks.
+             onSpeedChange() restarts the interval when the slider moves
+             so the new speed takes effect immediately.                       -->
+        <div class="speed-control">
+          <label>Speed: <strong>{{ speedLabel }}</strong></label>
+          <input
+            type="range"
+            min="50"
+            max="1000"
+            step="50"
+            [(ngModel)]="playSpeed"
+            (ngModelChange)="onSpeedChange()"
+            class="speed-slider"
+          >
+          <div class="speed-labels">
+            <span>Fast</span>
+            <span>Slow</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Grid Actions ----------------------------------------------------- -->
+      <section class="panel-section">
+        <h3>Actions</h3>
+        <button class="btn btn-secondary full-width" (click)="randomize()">
+          Randomize
+        </button>
+        <button class="btn btn-outline full-width" (click)="clear()">
+          Clear
+        </button>
+      </section>
+
+      <!-- Built-in Patterns ------------------------------------------------ -->
+      <section class="panel-section">
+        <h3>Presets</h3>
+        <button class="btn btn-preset full-width" (click)="loadPreset('glider')">
+          Glider
+        </button>
+        <button class="btn btn-preset full-width" (click)="loadPreset('blinker')">
+          Blinker
+        </button>
+        <button class="btn btn-preset full-width" (click)="loadPreset('pulsar')">
+          Pulsar
+        </button>
+      </section>
+
+    </aside>
+
+    <!-- ── Grid canvas ──────────────────────────────────────────────────── -->
+    <main class="grid-area">
+
+      <!-- Error banner shown when the backend is unreachable -->
+      @if (errorMessage) {
+        <div class="error-banner" role="alert">{{ errorMessage }}</div>
+      }
+
+      <!-- Scrollable wrapper so large grids don't overflow the viewport -->
+      <div class="grid-scroll-wrapper">
+        <!--
+          CSS grid with dynamic column/row count bound to the current dimensions.
+          Each cell is rendered as a <div> that toggles alive state on click.
+          @for uses rowIndices / colIndices (index arrays) rather than the grid
+          data itself so Angular's change detection doesn't re-render every cell
+          when only a few cells change.
+        -->
+        <div
+          class="grid"
+          [style.grid-template-columns]="'repeat(' + gridWidth + ', var(--cell-size))'"
+          [style.grid-template-rows]="'repeat(' + gridHeight + ', var(--cell-size))'"
+        >
+          @for (rowIndex of rowIndices; track rowIndex) {
+            @for (colIndex of colIndices; track colIndex) {
+              <div
+                class="cell"
+                [class.alive]="grid[rowIndex][colIndex]"
+                (click)="toggleCell(rowIndex, colIndex)"
+              ></div>
+            }
+          }
+        </div>
+      </div>
+
+      <p class="grid-hint">Click cells to toggle alive / dead</p>
+    </main>
+
+  </div><!-- /.main-layout -->
+</div><!-- /.app-container -->
