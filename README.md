@@ -4,14 +4,6 @@ A full-stack implementation of [Conway's Game of Life](https://en.wikipedia.org/
 
 The application is split into a stateless **Spring Boot REST backend** that computes each generation tick, and an **Angular 17+ frontend** that renders the interactive grid and drives the simulation.
 
----
-
-## Screenshots
-
-> _Add screenshots here once the application is running._
-
----
-
 ## Tech Stack
 
 | Layer    | Technology                              |
@@ -28,9 +20,14 @@ The application is split into a stateless **Spring Boot REST backend** that comp
 The easiest way to run the whole stack:
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/bahussein1/game-of-life.git
 cd game-of-life
+
+# If Docker Desktop (Windows/Mac) or newer Docker:
 docker compose up --build
+
+# If older Docker on Linux:
+docker-compose up --build
 ```
 
 | Service  | URL                                          |
